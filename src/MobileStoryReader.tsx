@@ -9,7 +9,7 @@ const storyTitle = blocks[0];
 const chapters: {title:string; paragraphs:string[]}[] = [];
 for (const block of blocks.slice(1)) {
   if (/^[一二三四]、/.test(block)) chapters.push({title:block,paragraphs:[]});
-  else chapters.at(-1)?.paragraphs.push(block);
+  else chapters[chapters.length-1]?.paragraphs.push(block);
 }
 const images = [
   {src:requiredImage('jingxinConcept'), alt:'镜昕原画'},

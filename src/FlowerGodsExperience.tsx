@@ -1,3 +1,4 @@
+import ProductImageViewer from './ProductImageViewer';
 import ServiceContact from './ServiceContact';
 import {useMobileViewport} from './useMobileViewport';
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
@@ -78,6 +79,7 @@ export default function FlowerGodsExperience({ onBackCollection }: FlowerGodsExp
   const [activeChapter, setActiveChapter] = useState(initialChapter);
 
   const [activeDetail, setActiveDetail] = useState(() => Math.max(0,detailItems.findIndex(item => item.key === new URLSearchParams(window.location.search).get('detail'))));
+  const [inspection,setInspection]=useState<string|null>(null);
   const [lensMagnification, setLensMagnification] = useState(2.1);
   const [costumeView, setCostumeView] = useState<"complete" | "pieces">("complete");
   const [activeGarmentPiece, setActiveGarmentPiece] = useState(0);
@@ -401,6 +403,7 @@ export default function FlowerGodsExperience({ onBackCollection }: FlowerGodsExp
         ))}
       </nav>
 
+      {inspection&&<ProductImageViewer src={inspection} onClose={()=>setInspection(null)}/>}
       <div className="experience-scroll" ref={scrollRef}>
         <section
           id="prologue"
@@ -437,8 +440,8 @@ export default function FlowerGodsExperience({ onBackCollection }: FlowerGodsExp
               "--lens-magnification": lensMagnification,
             } as ExperienceStyle}
             aria-label={`荷花女神镜昕${selectedDetail.title}展示，移动鼠标查看附近区域的局部放大${isCostumeDetail ? "；衣装可切换全套上身与单件拆解" : ""}`}
-            onPointerDown={updateDetailZoomFromPointer}
-            onPointerMove={updateDetailZoomFromPointer}
+            onPointerDown={()=>setDetailLensActive(false)}
+            onPointerMove={()=>setDetailLensActive(false)}
             onPointerLeave={() => setDetailLensActive(false)}
           >
             {isCostumeDetail && (
@@ -463,7 +466,7 @@ export default function FlowerGodsExperience({ onBackCollection }: FlowerGodsExp
                 </button>
               </div>
             )}
-            <div className="detail-image-window">
+            <div className="detail-image-window" role="button" tabIndex={0} aria-label="放大查看造型细节" onClick={()=>setInspection(selectedImage.src)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setInspection(selectedImage.src);}}}>
               <DetailImage
                 key={selectedImage.src + selectedDetail.key}
                 className={`${selectedImage.own ? 'transparent-goddess is-ready managed-detail-image' : ''} ${isCostumeDetail ? "costume-main-layer" : ""}`}

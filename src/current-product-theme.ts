@@ -32,7 +32,7 @@ export const currentProductThemeStyle = Object.fromEntries(
   Object.entries(currentProductTheme.colors).map(([role, color]) => [`--current-${role}`, color]),
 ) as CSSProperties;
 
-/** 色彩归属：通用页面随当期 UP；角色本人及其眼球、假发、衣装、饰物等专属内容始终使用角色主色。 */
+/** 色彩归属：通用页面随当期 UP；角色本人及其眼睛、假发、衣装、饰物等专属内容始终使用角色主色。 */
 export const characterThemes = {
   jingxin: {
     name: '镜昕 · 天水碧',

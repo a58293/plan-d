@@ -1,0 +1,14 @@
+import {useEffect,useRef,useState} from 'react';
+import type {CollectorPhoto} from './collector-gallery-data';
+export default function PhotoAlbumViewer({photos,initialId}:{photos:CollectorPhoto[];initialId:string}){
+ const [index,setIndex]=useState(()=>Math.max(0,photos.findIndex(p=>p.id===initialId)));
+ const touch=useRef<{x:number;y:number}|null>(null);
+ const change=(step:number)=>setIndex(n=>(n+step+photos.length)%photos.length);
+ const surface=useRef<HTMLDivElement>(null);
+ useEffect(()=>{const node=surface.current;if(!node||photos.length<2)return;let last=0,total=0;const wheel=(e:WheelEvent)=>{if(e.ctrlKey||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;const image=node.querySelector('img');if(!image)return;const bounds=image.getBoundingClientRect(),ratio=Number(image.getAttribute('width'))/Number(image.getAttribute('height')),w=Math.min(bounds.width,bounds.height*ratio),h=w/ratio,left=bounds.left+(bounds.width-w)/2,top=bounds.top+(bounds.height-h)/2;const centered=Math.abs((top+h/2)-window.innerHeight/2)<=Math.min(90,window.innerHeight*.1);if(!centered||e.clientX<left||e.clientX>left+w||e.clientY<top||e.clientY>top+h){total=0;return;}e.preventDefault();e.stopPropagation();const now=performance.now();if(now-last<450)return;total+=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?node.clientHeight:1);if(Math.abs(total)<45)return;const step=total>0?1:-1;total=0;last=now;setIndex(n=>(n+step+photos.length)%photos.length)};node.addEventListener('wheel',wheel,{passive:false});return()=>node.removeEventListener('wheel',wheel)},[photos.length]);
+ const photo=photos[index];if(!photo)return null;
+ return <div ref={surface} className="photo-album-viewer" role="region" aria-label="套图浏览，使用左右方向键切换" tabIndex={0} onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();change(e.key==='ArrowLeft'?-1:1)}}} onTouchStart={e=>{const t=e.touches[0];touch.current={x:t.clientX,y:t.clientY}}} onTouchEnd={e=>{const start=touch.current;touch.current=null;if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)change(dx<0?1:-1)}}>
+  <img className="photo-detail-main" src={photo.fullSrc||photo.src} alt={photo.alt} width={photo.width} height={photo.height} decoding="async"/>
+  {photos.length>1&&<><button className="photo-album-prev" type="button" aria-label="上一张图片" onClick={()=>change(-1)}>‹</button><button className="photo-album-next" type="button" aria-label="下一张图片" onClick={()=>change(1)}>›</button><nav className="photo-album-dots" aria-label="选择套图图片">{photos.map((p,i)=><button key={p.id} type="button" aria-label={`查看第${i+1}张图片`} aria-current={index===i?"true":undefined} data-viewed={index===i} onClick={()=>setIndex(i)}><span/></button>)}</nav></>}
+ </div>;
+}

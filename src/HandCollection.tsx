@@ -1,0 +1,2 @@
+import './accessory-showcase.css';
+export default function HandCollection(){return <div className="accessory-showcase"><main><nav><a href="/bodies">体型与部件</a></nav><section className="accessory-archive"><div className="accessory-section-head"><h1>手型</h1></div><div className="eye-collection-detail"><div className="hand-photo-pending">手型图片待补充</div><div className="eye-collection-controls"><h3>手型档案</h3><p>手型实拍与款式资料将在这里收录。</p><p>尺寸、肤色与适配信息待正式资料补充。</p></div></div></section></main></div>}

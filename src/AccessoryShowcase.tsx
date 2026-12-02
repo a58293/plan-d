@@ -1,3 +1,4 @@
+import JewelryCollection from './JewelryCollection';
 import EyeCollection,{eyeViewerImages} from './EyeCollection';
 import {useState} from 'react';
 import {ImageViewer} from './MobileFlower';
@@ -29,24 +30,24 @@ const portrait = requiredImage('jingxinPortrait');
 
 const pages: Record<Kind, Showcase> = {
   eyes: {
-    name: '目光', english: '眼球', line: '目光，倒映万象。',
+    name: '目光', english: '眼睛', line: '目光，倒映万象。',
     introduction: '从虹膜的纹理到明暗的层次，一双眼睛让角色有了自己的目光。先看见细节，再决定是否与她相遇。',
-    image: eyeImage, imageAlt: '绘屿造物花纹眼球深浅两色展示图', imageNote: '眼球实物展示 · 深色在左，浅色在右', status: '镜昕·荷花女神 / 实物展示', accent: '01',
-    lotusTitle: '镜昕的目光', featureTitle: '花纹与色调', lotusDescription: '这组花纹眼球现以实物图呈现深、浅两种色调，尺寸 14/5，适配 16/5。可切换观察色彩差别；入眼效果和实际销售配置以正式商品资料为准。', lotusParts: ['深色调', '浅色调'],
+    image: eyeImage, imageAlt: '绘屿造物花纹眼睛深浅两色展示图', imageNote: '眼睛实物展示 · 深色在左，浅色在右', status: '镜昕·荷花女神 / 实物展示', accent: '01',
+    lotusTitle: '镜昕的目光', featureTitle: '花纹与色调', lotusDescription: '这组花纹眼睛现以实物图呈现深、浅两种色调，尺寸 14/5，适配 16/5。可切换观察色彩差别；入眼效果和实际销售配置以正式商品资料为准。', lotusParts: ['深色调', '浅色调'],
     details: [
       {heading: '四款目光', body: '目前展示深色调、浅色调、绿色花纹款和晶石款的实物照片，可切换拍摄角度。颜色与正式款式名称以商品页面为准。'},
-      {heading: '尺寸与适配', body: '眼球尺寸为 14/5，适配 16/5。具体头型的入眼效果会受眼眶形状和安装位置影响，请勿仅凭画面比例判断。'},
-      {heading: '购买信息', body: '眼球为独立商品。价格、包含数量、可选颜色与销售状态，请在对应淘宝商品页面核对。'},
+      {heading: '尺寸与适配', body: '眼睛尺寸为 14/5，适配 16/5。具体头型的入眼效果会受眼眶形状和安装位置影响，请勿仅凭画面比例判断。'},
+      {heading: '购买信息', body: '眼睛为独立商品。价格、包含数量、可选颜色与销售状态，请在对应淘宝商品页面核对。'},
     ],
   },
   wigs: {
     name: '游丝', english: '假发', line: '发丝，延续她的神情。',
     introduction: '发型改变角色的轮廓，也改变每一次回望的气质。这里将收录绘屿造物公开的假发作品与佩戴资料。',
     image: portrait, imageAlt: '镜昕角色设定图，展示发型与整体造型', imageNote: '镜昕角色设定图 · 发型为造型示意，非独立商品实拍', status: '镜昕·荷花女神 / 造型设定', accent: '02',
-    lotusTitle: '镜昕的游丝', featureTitle: '发丝与头纱', lotusDescription: '发型与头纱共同构成镜昕的面部轮廓。这里展示角色设定中的佩戴关系；假发的实物、材质与规格请以对应淘宝商品页面为准。', lotusParts: ['发型轮廓', '头纱层次', '佩戴关系'],
+    lotusTitle: '镜昕的游丝', featureTitle: '发丝与头纱', lotusDescription: '镜昕的假发采用高温丝。发型与头纱共同构成镜昕的面部轮廓，这里展示其佩戴关系；实物颜色与规格请以对应淘宝商品页面为准。', lotusParts: ['发型轮廓', '头纱层次', '佩戴关系'],
     details: [
       {heading: '造型展示', body: '这里展示镜昕的发型轮廓与佩戴关系。实物角度和佩戴效果请以对应淘宝商品页面为准。'},
-      {heading: '尺寸与材质', body: '适配头围、纤维材质、颜色与打理方式，以对应商品页面公布的资料为准。'},
+      {heading: '尺寸与材质', body: '镜昕假发材质为高温丝。适配头围、颜色与打理方式，以对应商品页面公布的资料为准。'},
       {heading: '当前说明', body: '本页现有画面来自角色设定，不能用于判断假发实物颜色。假发单独购买时，请核对淘宝商品页面的具体内容。'},
     ],
   },
@@ -84,7 +85,7 @@ export default function AccessoryShowcase({kind}: {kind: Kind}) {
   const returnHref = returnDetail && ['face','headdress','ornament','dress'].includes(returnDetail)
     ? `/series/flower-gods/jingxin?detail=${encodeURIComponent(returnDetail)}#details` : null;
   const [preview,setPreview]=useState<string|null>(null);
-  const openPreview=(src:string)=>{if(!window.matchMedia('(hover: hover) and (pointer: fine)').matches)setPreview(src);};
+  const openPreview=(src:string)=>{setPreview(src);};
   return <div className={`accessory-showcase accessory-${kind}`} data-color-owner="jingxin" style={characterThemeStyle('jingxin')}
     onClick={event=>{if(event.target instanceof HTMLImageElement)openPreview(event.target.currentSrc||event.target.src);}}
     onPointerMove={event=>{
@@ -119,9 +120,9 @@ export default function AccessoryShowcase({kind}: {kind: Kind}) {
       </section>
       <p className="accessory-handmade-note accessory-handmade-intro">作品包含手工制作环节，不同个体在尺寸、纹理、色泽与细节上可能存在细微差异。受拍摄光线与显示设备影响，图片呈现也可能与实物略有不同。具体配置以商品页面及订单确认内容为准。</p>
       <section className="accessory-archive" id="accessory-archive" aria-labelledby="archive-title">
-        <div className="accessory-section-head"><div><p>造物档案 · 镜昕</p><h2 id="archive-title">{item.lotusTitle}</h2></div><span>{item.status}</span></div>
-        {kind === 'eyes' ? <><EyeCollection onPreview={openPreview}/><a className="accessory-archive-buy" href={purchaseUrl || '#accessory-archive'} target={purchaseUrl?'_blank':undefined} rel="noopener noreferrer">在淘宝查看眼球商品</a></> : <div className={`accessory-lotus-feature accessory-lotus-${kind}`}>
-          <div className="accessory-lotus-art">{kind!=='wigs'&&<button className="accessory-enlarge" type="button" onClick={()=>openPreview(portrait)}>点击放大查看</button>}<img src={portrait} alt={`镜昕·荷花女神${item.name}造型设定`} loading="lazy" onClick={()=>openPreview(portrait)} /><span>镜昕 · 荷花女神 / 角色设定</span></div>
+        <div className="accessory-section-head"><div><p>造物档案 · 镜昕</p><h2 id="archive-title">{item.lotusTitle}</h2></div>{kind!=='jewelry'&&<span>{item.status}</span>}</div>
+        {kind === 'eyes' ? <><EyeCollection onPreview={openPreview}/><a className="accessory-archive-buy" href={purchaseUrl || '#accessory-archive'} target={purchaseUrl?'_blank':undefined} rel="noopener noreferrer">在淘宝查看眼睛商品</a></> : kind==='jewelry' ? <><JewelryCollection src={portrait}/><a className="accessory-archive-buy" href={purchaseUrl||'#accessory-archive'} target="_blank" rel="noopener noreferrer">在淘宝查看首饰商品</a></> : <div className={`accessory-lotus-feature accessory-lotus-${kind}`}>
+          <div className="accessory-lotus-art">{kind!=='wigs'&&<button className="accessory-enlarge" type="button" onClick={()=>openPreview(portrait)}>点击放大查看</button>}<img src={portrait} alt={`镜昕·荷花女神${item.name}造型设定`} loading="lazy" onClick={()=>openPreview(portrait)} /></div>
           <div className="accessory-lotus-copy"><p>01 / 花神卷</p><h3>{item.featureTitle}</h3><p>{item.lotusDescription}</p><div className="accessory-lotus-parts">{item.lotusParts.map((part, index) => <span key={part}><b>0{index + 1}</b>{part}</span>)}</div><a className="accessory-archive-buy" href={purchaseUrl || '#accessory-archive'} target={purchaseUrl ? '_blank' : undefined} rel={purchaseUrl ? 'noopener noreferrer' : undefined}>在淘宝查看{kind === 'wigs' ? '假发' : kind === 'clothing' ? '娃衣' : '首饰'}商品 </a><a href="/series/flower-gods/jingxin">走近镜昕 </a><small>角色设定图仅供了解造型；单独商品包含内容以淘宝商品页面为准。</small></div>
         </div>}
       </section>

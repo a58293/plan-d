@@ -8,6 +8,7 @@ export type InitialAssetTracker = {
 };
 
 function firstScreenImages(pathname: string) {
+  if(window.matchMedia('(max-width: 700px)').matches)return [requiredImage('brandLogo')];
   const paths = [
     requiredImage('brandLogo'),
     requiredImage('loaderArt'),

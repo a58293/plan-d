@@ -12,7 +12,7 @@ export default function MobileNavigation({visible=true}:{visible?:boolean}){
  useEffect(()=>{if(position)try{localStorage.setItem('lumen-nav-orb-position-v1',JSON.stringify(position));}catch{/* Dragging still works without storage. */}},[position]);
  const orbDrag=useRef<{x:number;y:number;left:number;top:number;moved:boolean}|null>(null),orbMoved=useRef(false);
  useEffect(()=>{const resize=()=>setPosition(p=>p?{x:Math.max(12,Math.min(innerWidth-68,p.x)),y:Math.max(12,Math.min(innerHeight-78,p.y))}:null);window.addEventListener('resize',resize);return()=>window.removeEventListener('resize',resize);},[]);
- const items=trail.at(-1)?.children||siteNavigation;
+ const items=trail[trail.length-1]?.children||siteNavigation;
  const close=()=>{setOpen(false);setTrail([]);};
  const back=()=>{if(trail.length){setTrail(t=>t.slice(0,-1));}else close();};
  useEffect(()=>{if(!visible)close();},[visible]);
@@ -21,7 +21,7 @@ export default function MobileNavigation({visible=true}:{visible?:boolean}){
  return createPortal(<div ref={root} className="mobile-navigation" data-open={open} data-global-orb="true" hidden={!visible} style={position?{left:position.x,top:position.y,right:'auto',bottom:'auto'}:undefined}>
  {open&&<nav id="orb-menu" className="orb-menu" aria-label="分层目录" style={position?{right:'auto',bottom:'auto',left:Math.max(8,Math.min(innerWidth-228,position.x<innerWidth/2?position.x+64:position.x-228))-position.x,top:Math.max(8,Math.min(innerHeight-360,position.y-284))-position.y}:undefined} onKeyDown={e=>{e.stopPropagation();if(e.key==='Escape'){close();orb.current?.focus();}}}>
  <div className="orb-context">{window.location.pathname!=='/'?<a href="/" onClick={close}>回到首页</a>:<span>{trail.length?trail[0].title:'探索绘屿'}</span>}<button aria-label="收起全部目录" onClick={close}>×</button></div>
- {trail.length>0&&<><button className="orb-parent" onClick={back}><span>返回上一级</span><small>{trail.length===1?'目录':'返回 '+trail.at(-2)?.title}</small></button><p className="orb-current">{trail.at(-1)?.title}</p></>}
+ {trail.length>0&&<><button className="orb-parent" onClick={back}><span>返回上一级</span><small>{trail.length===1?'目录':'返回 '+trail[trail.length-2]?.title}</small></button><p className="orb-current">{trail[trail.length-1]?.title}</p></>}
  <div key={trail.map(t=>t.title).join('/')} className="orb-list">
  {items.map(item=><button key={item.title} className="orb-leaf" disabled={item.pending} onClick={()=>enter(item)}><strong>{item.title}</strong><small>{item.pending?'资料待公开':item.children?'展开':'查看'}</small></button>)}
  </div><p className="orb-scroll-hint">上下滑动浏览栏目</p>

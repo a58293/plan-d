@@ -1,3 +1,4 @@
+import './mobile-series-choice.css';
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react';
 import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion } from 'motion/react';
 import { requiredImage } from './media-library';
@@ -84,7 +85,7 @@ export default function FlowerGodsCollection({ onNavigate }: Props) {
     <header className="mf-header"><a href="/" onClick={followLink(onNavigate, '/')}> 首页</a><MobileActions/></header>
     <Breadcrumbs path="/series/flower-gods"/>
     <section><p className="mf-kicker">花神卷</p><h1>花神卷</h1><p>循花而行，遇见每一位花神。</p>
-      {flowerSeats.filter(seat=>seat.deity).map(seat=>{const deity=seat.deity!;return <article key={seat.id} className="mf-collection-card"><a href={flowerGodPath(deity)} onClick={followLink(onNavigate,flowerGodPath(deity))}><img src={deity.image} alt={deity.name+'完整造型'} /><div><h2>{deity.name}</h2><p>{deity.flower}</p><span>查看角色</span></div></a></article>;})}
+      {flowerSeats.filter(seat=>seat.deity).map(seat=>{const deity=seat.deity!;return <article key={seat.id} className="mf-collection-card"><a href={flowerGodPath(deity)} onClick={followLink(onNavigate,flowerGodPath(deity))}><img src={deity.avatar} alt={deity.name+'头像'} /><div><h2>{deity.name}</h2><p>{deity.flower}</p><span>查看角色</span></div></a></article>;})}
       <aside className="mf-pending"><span>下一位花神</span><p>花期未至 · 敬请期待</p></aside>
     </section>
   </main>;

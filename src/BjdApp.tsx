@@ -83,7 +83,7 @@ function Hero({ onExplore }: { onExplore: () => void }) {
       <img className="home-prologue-physical" src={requiredImage(featured.physicalMedia)} alt="镜昕 · 荷花女神实体造型" loading="lazy" decoding="async" />
       <div className="home-prologue-shade" aria-hidden="true" />
       <div className="hero-copy home-prologue-content reveal">
-        <p className="eyebrow home-current-up">序章 / 01 · {featured.name}<span>花神卷</span></p>
+        
         <h1 id="home-prologue-title"><img src="/opening/lotus-calligraphy-v1.webp" alt="泥沼生花，水月照心" /></h1>
         <p className="hero-intro">镜昕 · 荷花女神<br />从泥沼生花，向水月照心。</p>
         <div className="hero-actions home-prologue-actions">

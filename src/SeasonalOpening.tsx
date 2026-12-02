@@ -187,6 +187,7 @@ export default function SeasonalOpening({onComplete, onReveal}: {onComplete: () 
   }, []);
   const play = () => {
     if (!ready || !video.current) return;
+    if(window.matchMedia('(max-width: 700px)').matches&&!src){setSrc(source);video.current.src=source;}
     if (!muted && soundtrack.current) {
       soundtrack.current.currentTime = video.current.currentTime;
       void soundtrack.current.play().catch(() => setMuted(true));
@@ -228,13 +229,13 @@ export default function SeasonalOpening({onComplete, onReveal}: {onComplete: () 
       if (event.key === 'Escape') finish();
       if (event.key === 'Tab') {
         const items = Array.from(dialog.current?.querySelectorAll<HTMLElement>('button:not(:disabled), a[href]') || []);
-        const first = items[0], last = items.at(-1);
+        const first = items[0], last = items[items.length-1];
         if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog.current)) { event.preventDefault(); last?.focus(); }
         else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
       }
     }}>
-    <audio ref={soundtrack} src={soundtrackSource} preload="auto" aria-label="镜昕序章配乐" />
-    <video ref={video} src={src || undefined} preload="auto" playsInline muted
+    <audio ref={soundtrack} src={soundtrackSource} preload={window.matchMedia('(max-width: 700px)').matches?'none':'auto'} aria-label="镜昕序章配乐" />
+    <video ref={video} src={src || undefined} preload={window.matchMedia('(max-width: 700px)').matches?'none':'auto'} playsInline muted
       aria-label="水下气泡、暗手与莲花照亮海报，配有音乐，无对白"
       onPlaying={() => { setState('playing'); if (!muted && soundtrack.current && soundtrack.current.paused) { soundtrack.current.currentTime = video.current?.currentTime || 0; void soundtrack.current.play().catch(() => setMuted(true)); } }} onPause={() => { soundtrack.current?.pause(); setState(s => s === 'playing' ? 'paused' : s); }}
       onWaiting={() => { soundtrack.current?.pause(); }}

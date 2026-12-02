@@ -60,7 +60,7 @@ function StoryBook({text, title}: {text: string; title: string}) {
     for (const paragraph of text.trim().split(/\r?\n\s*\r?\n/).map(s => s.trim())) {
       if (paragraph === title) continue;
       if (/^[一二三四五六七八九十]+\s*[，、,]/.test(paragraph)) result.push({heading: paragraph, paragraphs: []});
-      else { if (!result.length) result.push({heading: title, paragraphs: []}); result.at(-1)!.paragraphs.push(paragraph); }
+      else { if (!result.length) result.push({heading: title, paragraphs: []}); result[result.length-1]!.paragraphs.push(paragraph); }
     }
     return result;
   }, [text, title]);

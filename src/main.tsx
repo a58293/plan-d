@@ -1,3 +1,4 @@
+import HandCollection from './HandCollection';
 import {lazy, StrictMode, Suspense, useState, useEffect, useCallback} from 'react';
 import {createRoot} from 'react-dom/client';
 import {categoryPages} from './category-pages';
@@ -22,6 +23,7 @@ import './ui-unified.css';
 import './site-editorial-polish.css';
 import './home-prologue-handoff.css';
 import './luminous-actions.css';
+import './purchase-actions.css';
 import {installLuminousActions} from './luminous-actions';
 import {installMobilePurchaseNavigation} from './commerce';
 installMobilePurchaseNavigation();
@@ -69,6 +71,7 @@ const loaderSessionKey = 'lumen-intro-seen-v1';
 const forceLoaderPreview = new URLSearchParams(window.location.search).has('previewLoader');
 
 function SiteRoot() {
+  useEffect(()=>{window.dispatchEvent(new Event('lumen:mounted'));},[]);
   const [showOpening, setShowOpening] = useState(() => shouldShowOpening(pathname));
   const [openingTail, setOpeningTail] = useState(false);
   const [openingRun, setOpeningRun] = useState(0);
@@ -78,7 +81,10 @@ function SiteRoot() {
     return () => window.removeEventListener('lumen:replay-opening', replay);
   }, []);
   useEffect(() => {
-    if (!showOpening) void initialAssets.ready.then(() => applyCustomFonts());
+    if(showOpening)return;
+    let cancelled=false;let timer=0;
+    void initialAssets.ready.then(()=>{timer=window.setTimeout(()=>{if(!cancelled)void applyCustomFonts();},window.matchMedia('(max-width: 700px)').matches?4000:0);});
+    return()=>{cancelled=true;clearTimeout(timer);};
   }, [showOpening]);
   const [showLoader, setShowLoader] = useState(() => {
     return true;
@@ -103,7 +109,7 @@ function SiteRoot() {
       <div inert={showLoader || showOpening}>
       <PageRevealContext.Provider value={!showLoader && !showOpening}>
         <SiteErrorBoundary><Suspense fallback={null}>
-          {pathname === '/preview/series' ? <SeriesArchivePreview/> : pathname === '/stories/openings' ? <OpeningArchive/> : /^\/stories\/(collectors|official)\/[^/]+$/.test(pathname) ? <PhotoDetail/> : ['/stories/collectors','/stories/official'].includes(pathname) ? <CollectorGallery/> : accessoryKind ? <AccessoryShowcase kind={accessoryKind}/> : categoryPages[pathname] ? <CategoryPage path={pathname}/> : pathname === '/bodies' || pathname === '/bodies/female' ? <BodyIndexPage female={pathname==='/bodies/female'}/> : pathname === '/bodies/female-70' ? <BodyCategoryPage /> : pathname === '/contact' ? <ContactPage /> : pathname === '/help' ? <HelpPage /> : pathname === '/purchase-notice' ? <PurchaseNotice /> : pathname === '/report' ? <ReportPage /> : pathname === '/verify' ? <VerifyPage />
+          {pathname === '/bodies/hands' ? <HandCollection/> : pathname === '/preview/series' ? <SeriesArchivePreview/> : pathname === '/stories/openings' ? <OpeningArchive/> : /^\/stories\/(collectors|official)\/[^/]+$/.test(pathname) ? <PhotoDetail/> : ['/stories/collectors','/stories/official'].includes(pathname) ? <CollectorGallery/> : accessoryKind ? <AccessoryShowcase kind={accessoryKind}/> : categoryPages[pathname] ? <CategoryPage path={pathname}/> : pathname === '/bodies' || pathname === '/bodies/female' ? <BodyIndexPage female={pathname==='/bodies/female'}/> : pathname === '/bodies/female-70' ? <BodyCategoryPage /> : pathname === '/contact' ? <ContactPage /> : pathname === '/help' ? <HelpPage /> : pathname === '/purchase-notice' ? <PurchaseNotice /> : pathname === '/report' ? <ReportPage /> : pathname === '/verify' ? <VerifyPage />
             : resolveSiteRoute(pathname).view !== 'not-found' ? <UnifiedBjdSite /> : <NotFoundPage />}
         </Suspense></SiteErrorBoundary>
       </PageRevealContext.Provider>

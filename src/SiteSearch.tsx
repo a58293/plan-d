@@ -22,7 +22,7 @@ export default function SiteSearch({ tone = 'light' }: { tone?: 'light' | 'dark'
       if (event.key === 'Escape') {event.preventDefault();setOpen(false);}
       if(event.key==='Tab') {
         const items=Array.from(layerRef.current?.querySelectorAll<HTMLElement>('button,input,a[href]')||[]);
-        const first=items[0],last=items.at(-1);
+        const first=items[0],last=items[items.length-1];
         if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}
         else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}
       }
