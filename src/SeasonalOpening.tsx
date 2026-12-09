@@ -234,6 +234,7 @@ export default function SeasonalOpening({onComplete, onReveal}: {onComplete: () 
         else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
       }
     }}>
+    {ready&&!showChoices&&!exiting&&(state==='ready'||state==='paused')&&<button type="button" className="opening-play-surface" aria-label="点击任意空白处播放序章" onClick={event=>{event.stopPropagation();play();}}/>}
     <audio ref={soundtrack} src={soundtrackSource} preload={window.matchMedia('(max-width: 700px)').matches?'none':'auto'} aria-label="镜昕序章配乐" />
     <video ref={video} src={src || undefined} preload={window.matchMedia('(max-width: 700px)').matches?'none':'auto'} playsInline muted
       aria-label="水下气泡、暗手与莲花照亮海报，配有音乐，无对白"
