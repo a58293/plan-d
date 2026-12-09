@@ -7,7 +7,7 @@ export const siteMedia: Record<MediaId, {src: string | null; own: boolean; alt: 
     "alt": "绘屿造物正式标识"
   },
   "loaderArt": {
-    "src": "/media/loaderArt-6096a1698bf5261b.webp",
+    "src": "/media/loaderArt-892ba58e40bf047f.png",
     "own": true,
     "alt": "绘屿造物品牌开场线稿"
   },

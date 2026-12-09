@@ -1,10 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
-import envelopeArt from '../public/journey-envelope-corrected.webp?url';
-const frameAssets=import.meta.glob('../public/journey-frame-*-5.webp',{eager:true,query:'?url',import:'default'}) as Record<string,string>;
-function JourneyArt({scene}:{scene:number}){
- if(scene===5)return null;
- return <picture><img src={scene===2?envelopeArt:frameAssets[`../public/journey-frame-${scene}-5.webp`]} alt=""/></picture>;
-}
+const images=import.meta.glob('../public/journey-20261209/step-*.png',{eager:true,query:'?url',import:'default'}) as Record<string,string>;
+function JourneyArt({scene}:{scene:number}){return <picture><img src={images[`../public/journey-20261209/step-${scene}.png`]} alt="" loading="lazy" decoding="async"/></picture>;}
+
 type Props={steps:readonly (readonly [string,string])[];stock:boolean};
 export default function BuyingJourney({steps,stock}:Props){
  const [step,setStep]=useState(0),[leaving,setLeaving]=useState(false);
