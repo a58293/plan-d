@@ -123,8 +123,8 @@ export default function PurchaseNotice() {
         <h1>相见的路上</h1>
         <p className="purchase-reading-guide">从选择作品，到相见的那一天。</p>
       </div>
-      {/* Temporarily hide the illustrated journey; retain its implementation for restoration. */}
-      {false && <section className="buying-flow" aria-labelledby="buying-flow-title">
+      {/* Illustrated purchase journey. */}
+      {<section className="buying-flow" aria-labelledby="buying-flow-title">
         <h2 id="buying-flow-title">迎接作品的流程</h2>
         <div className="buying-flow-tabs" role="group" aria-label="商品类型"><button aria-pressed={flow==='preorder'} onClick={()=>setFlow('preorder')}>预定作品</button><button aria-pressed={flow==='stock'} onClick={()=>setFlow('stock')}>现货作品</button></div>
         <BuyingJourney key={flow} steps={buyingFlows[flow]} stock={flow==='stock'}/>
