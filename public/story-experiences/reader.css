@@ -1,4 +1,4 @@
-*{margin:0}body{background:#041310;overflow:hidden;display:grid;place-items:center;height:100dvh}main{position:relative;width:min(100vw,178.49dvh);aspect-ratio:1676/939;background:center/cover url(assets/pool.webp)}canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}main{touch-action:pan-y}main{overflow:hidden;visibility:hidden;touch-action:none}#forms{transform-origin:44% 40%}
+*{margin:0}body{background:#041310;overflow:hidden;display:grid;place-items:center;height:100dvh}main{position:relative;width:100vw;height:100dvh;background:center/cover url(assets/pool.webp)}canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}main{touch-action:pan-y}main{overflow:hidden;visibility:hidden;touch-action:none}#forms{transform-origin:44% 40%}
 aside{position:absolute;inset:auto 0 0;padding:5% 4% 2%;background:linear-gradient(transparent,#021211ac);display:flex;align-items:center;justify-content:space-between;color:#e9eadb;font:clamp(11px,1vw,16px) SimSun,serif;letter-spacing:.18em;transition:opacity .5s;pointer-events:none}button{border:0;background:none;color:inherit;letter-spacing:inherit;cursor:pointer;padding:10px;pointer-events:auto;font:inherit}button:hover{color:#ffe0a1}#title{font-size:1.18em}#title:before{content:'';display:inline-block;width:3vw;height:1px;background:#bfaa7c;vertical-align:middle;margin-right:1em}
 #plate,#shade,#reader{position:absolute;inset:0;pointer-events:none}
 #plate{background:url(assets/ink-water.webp) center/cover;overflow:hidden;transform-origin:67% 36%}
@@ -45,3 +45,10 @@ h1{font-size:3.1cqw;margin:1.1cqw 0}
 #forms{transform-origin:44% 40%}
 body.silent .return{opacity:0}body.silent .return:is(:hover,:focus-visible){opacity:1}
 @media(prefers-reduced-motion:reduce){#plate,#water,#forms,#prints,#prints img{transition:none;scale:1}}
+
+/* Keep the canvas, actor and scene on the same cover rectangle. */
+#water,#forms,#plate,#prints{
+ width:max(100vw,calc(100dvh * 1676 / 939));
+ height:max(100dvh,calc(100vw * 939 / 1676));
+ inset:min(0px,calc(50dvh - 50vw * 939 / 1676)) auto auto min(0px,calc(50vw - 50dvh * 1676 / 939));margin:0;
+}

@@ -126,8 +126,8 @@ area.onpointermove=e=>{if(travel>.01||destination)return;
 };
 area.onpointerleave=off;window.onblur=off;
 function fit(){
- const d=Math.min(1.7,devicePixelRatio,2300/area.clientWidth);
- for(const el of [water,forms]){el.width=area.clientWidth*d;el.height=area.clientHeight*d}
+ const d=Math.min(1.7,devicePixelRatio,2300/water.clientWidth);
+ for(const el of [water,forms]){el.width=water.clientWidth*d;el.height=water.clientHeight*d}
  c.setTransform(forms.width/W,0,0,forms.height/H,0,0);
  if(gl)gl.viewport(0,0,water.width,water.height)
 }
