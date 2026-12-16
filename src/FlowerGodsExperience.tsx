@@ -9,7 +9,9 @@ import SiteSearch from './SiteSearch';
 import { TransparentGoddess } from "./TransparentGoddess";
 import { FLOWER_GODS_PATH, isPlainNavigation } from "./flower-gods-catalog";
 import { requiredImage, detailImage, type MediaId } from './media-library';
-import EmbeddedStory from './EmbeddedStory';
+import './embedded-story.css';
+import {useLightStory} from './useLightStory';
+import MobileStoryReader from './MobileStoryReader';
 import { commerce } from './commerce';
 import MobileFlower from './MobileFlower';
 import Breadcrumbs from './Breadcrumbs';
@@ -47,7 +49,7 @@ const pieceMedia: Record<string, MediaId> = {veil:'pieceVeil', cape:'pieceCape',
 const chapters = [
   { id: "prologue", label: "登场", en: "登场", background: "#f7f6f1", ink: "#0f4841", muted: "#52766e", glow: "#c7ddd6" },
   { id: "details", label: "细节", en: "细节", background: "#f5f3ed", ink: "#183f3b", muted: "#5d706a", glow: "#c8ddd6" },
-  { id: "becoming", label: "官图", en: "图集", background: "#f0f2ee", ink: "#173f3a", muted: "#527169", glow: "#cbded7" },
+  { id: "becoming", label: "故事", en: "水月照心", background: "#f0f2ee", ink: "#173f3a", muted: "#527169", glow: "#cbded7" },
   { id: "verification", label: "核验", en: "防伪核验", background: "#deebe5", ink: "#0f443e", muted: "#4b7067", glow: "#f8f7f1" },
 ];
 
@@ -75,6 +77,7 @@ type FlowerGodsExperienceProps = {
 export default function FlowerGodsExperience({ onBackCollection }: FlowerGodsExperienceProps) {
   const [characterScale,setCharacterScale] = useState(1);
   const isMobile=useMobileViewport();
+  const lightStory=useLightStory();
   const initialChapter = window.location.hash === '#gallery' ? 2 : window.location.hash === '#details' ? 1 : 0;
   const [activeChapter, setActiveChapter] = useState(initialChapter);
 
@@ -440,8 +443,8 @@ export default function FlowerGodsExperience({ onBackCollection }: FlowerGodsExp
               "--lens-magnification": lensMagnification,
             } as ExperienceStyle}
             aria-label={`荷花女神镜昕${selectedDetail.title}展示，移动鼠标查看附近区域的局部放大${isCostumeDetail ? "；衣装可切换全套上身与单件拆解" : ""}`}
-            onPointerDown={()=>setDetailLensActive(false)}
-            onPointerMove={()=>setDetailLensActive(false)}
+            onPointerEnter={updateDetailZoomFromPointer}
+            onPointerMove={updateDetailZoomFromPointer}
             onPointerLeave={() => setDetailLensActive(false)}
           >
             {isCostumeDetail && (
@@ -573,7 +576,7 @@ export default function FlowerGodsExperience({ onBackCollection }: FlowerGodsExp
           data-chapter-index="2"
           data-state={chapterState(2)}
         >
-          <EmbeddedStory mode="contained" className="character-embedded-story" />
+          {lightStory?<div className="character-light-story" data-chapter-scroll><MobileStoryReader/></div>:<div className="story-portal"><small>花神卷　/　镜昕</small><h1>泥沼生花，水月照心</h1><a href="/story-experiences/jingxin.html">阅读人物故事　→</a></div>}
         </section>
 
         <section

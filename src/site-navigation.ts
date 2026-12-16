@@ -9,8 +9,6 @@ export const siteNavigation:NavigationItem[]=[
  {title:'帮助与服务',children:[{title:'帮助说明',href:'/help'},{title:'穿戴说明（整理中）',href:'/support/dressing'},{title:'防伪核验',href:'/verify'},{title:'投稿与联系',href:'/contact'},{title:'举报说明',href:'/report'}]},
 ];
 // Landing pages remain available through breadcrumbs, not duplicate menu entries.
-const bodyGroups=siteNavigation[2].children!;
-const parts=bodyGroups.find(item=>item.title==='独立部件')!;parts.pending=false;parts.href='/bodies/parts';
 const accessoryPaths:Record<string,string>={'眼睛':'eyes','假发':'wigs','衣服':'clothing','首饰':'jewelry'};
 siteNavigation[3].children?.forEach(item=>{if(accessoryPaths[item.title]){item.pending=false;item.href='/accessories/'+accessoryPaths[item.title];}});
 

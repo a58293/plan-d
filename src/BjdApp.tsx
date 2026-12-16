@@ -1,3 +1,4 @@
+import {useLightStory} from './useLightStory';
 import ServiceContact from './ServiceContact';
 import {useMobileViewport} from './useMobileViewport';
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -71,6 +72,7 @@ function Header({ activeChapter, onNavigate, onOpenFeatured }: HomeNavigationPro
 
 function Hero({ onExplore }: { onExplore: () => void }) {
   const featured = currentFeaturedProduct;
+  const lightStory=useLightStory();
   const [artMode,setArtMode]=useState<'poster'|'physical'>('poster');
   const stage=useRef<HTMLElement>(null);
   const move=useSmoothPosterPointer(stage,true);
@@ -88,7 +90,7 @@ function Hero({ onExplore }: { onExplore: () => void }) {
         <p className="hero-intro">镜昕 · 荷花女神<br />从泥沼生花，向水月照心。</p>
         <div className="hero-actions home-prologue-actions">
           <div className="home-prologue-primary">
-            <a className="primary-button home-featured-entry" href="/series/flower-gods/jingxin#gallery"><span>祂的故事</span></a>
+            <a className="primary-button home-featured-entry" href={lightStory?"/series/flower-gods/jingxin#gallery":"/story-experiences/jingxin.html"}><span>祂的故事</span></a>
             <a className="home-product-entry" href={featured.href} aria-label={`查看${featured.name}作品主页`}>查看作品</a>
             <ReplayOpeningButton />
           </div>

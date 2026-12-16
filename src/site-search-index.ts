@@ -18,7 +18,7 @@ const curated:SearchEntry[]=[
  {title:'女体 68',category:'体型',subtitle:'镜昕所属体型分类 · 规格以作品正式资料为准',href:'/bodies/female-70',aliases:['女体68','68女体'],keywords:'女体 体型 身体 尺寸 型号 镜昕 荷花'},
  {title:'体型与部件',category:'体型',subtitle:'浏览已公开的体型与部件目录',href:'/bodies',keywords:'体型 身体 部件 分类'},
  {title:'女体分类',category:'体型',subtitle:'浏览已公开的女体型号与角色',href:'/bodies/female',keywords:'女体 身体 型号 体型'},
- {title:'独立部件',category:'部件',subtitle:'部件与适配资料尚未公开 · 分类说明',href:'/bodies/parts',keywords:'部件 手型 手 脚 关节 身体 配件'},
+ {title:'手型',category:'部件',subtitle:'手型款式与适配资料',href:'/bodies/hands',keywords:'手型 手部 尺寸 肤色 适配'},
  {title:'防伪核验',category:'服务',subtitle:verificationIsLive?'娃证编号与淘宝订单双重核对':'正式服务未开放 · 查看界面预览',href:'/verify',aliases:['防伪验证','查真伪','验真','verify'],keywords:'真假 正版 防伪 娃证 编号 淘宝 订单 证书 身份 查询 核验'},
  {title:'购买须知',category:'帮助',subtitle:'付款、云笺、制作周期、收货及售后说明',href:'/purchase-notice',aliases:['购买说明','怎么买','购买流程','售后','退款'],keywords:'购买 下单 淘宝 付款 价格 云笺 预定 现货 发货 周期 工期 等待 快递 运输 收货 退换 退货 退款 养护 防染 转单 转让 二手 确认收货 云笺 制作确认 取消 订单修改 开箱 保养 黄化'},
  {title:'穿戴说明',category:'帮助',subtitle:'镜昕穿戴步骤整理中',href:'/support/dressing',keywords:'穿戴 穿衣 安装 头纱 披肩 衣服 裙装 教程'},

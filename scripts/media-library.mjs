@@ -130,8 +130,14 @@ export async function collectPublicSupport(project) {
   // The authoring workspace and unrelated local previews remain private.
   for (const name of [
     'story-experiences/jingxin.html',
+    'story-experiences/reader.css',
+    'story-experiences/reader.js',
+    'story-experiences/assets/mud.webp',
+    'story-experiences/assets/pool.webp',
     'story-experiences/jingxin-scene.css',
     'story-experiences/jingxin-scene.js',
+    'story-experiences/ink-particles.js',
+    'story-experiences/assets/ink-water.webp',
     'story-experiences/publish-project.js',
     'story-experiences/assets/portrait.webp',
     'story-experiences/assets/lotus.webp',
@@ -140,6 +146,23 @@ export async function collectPublicSupport(project) {
     'story-experiences/assets/moon-scene.webp',
     'story-experiences/assets/cloud.webp',
   ]) await add(path.join(root,name));
+  // Story artwork is optional. Emit only installed frames and a shared text index.
+  const textFile=path.join(project,'src/stories/jingxin.txt');
+  const source=(await fs.readFile(textFile,'utf8')).trim().replaceAll('\r\n','\n');
+  const chapters=source.split(/\n\n(?=第)/).map(block=>{
+    const [intro,...parts]=block.split('\n\n'),[name,title]=intro.split('\n');
+    return {name,title,shots:parts.map(part=>{
+      const [cue,...body]=part.split('\n');
+      return {id:cue.slice(1,3),label:cue.slice(4),body};
+    })};
+  });
+  for(const shot of chapters.flatMap(ch=>ch.shots)){
+    if(!/^\d{2}$/.test(shot.id))throw Error('故事图位编号错误');
+    const file=path.join(root,'story-experiences/assets/scene-'+shot.id+'.webp');
+    try{await fs.access(file);await add(file);shot.src='./assets/scene-'+shot.id+'.webp'}
+    catch(error){if(error.code!=='ENOENT')throw error}
+  }
+  result.push({file:textFile,url:'/story-experiences/chapters.js',mime:'text/javascript; charset=utf-8',bytes:Buffer.from('window.storyChapters='+JSON.stringify(chapters)+';')});
   const projectFile=path.join(root,'story-experiences','jingxin-project.json');
   try { await fs.access(projectFile); await add(projectFile); }
   catch (error) { if (error?.code!=='ENOENT') throw error; }

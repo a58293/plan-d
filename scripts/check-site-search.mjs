@@ -24,9 +24,10 @@ console.log('站内搜索检查通过：名称排序、组合词、去重、拼�
 // Check the real index as well as the isolated ranking fixtures.
 const {createRequire}=await import('node:module');
 const {build}=createRequire(import.meta.resolve('vite'))('esbuild');
-const bundled=await build({stdin:{contents:`export {siteSearchIndex} from './src/site-search-index'; export {visibleSiteNavigation} from './src/site-navigation'; export {categoryPages} from './src/category-pages';`,resolveDir:process.cwd(),loader:'ts'},bundle:true,write:false,platform:'node',format:'esm',define:{'import.meta.env':'{}'},loader:{'.png':'dataurl','.webp':'dataurl'}});
+const bundled=await build({stdin:{contents:`export {siteSearchIndex} from './src/site-search-index'; export {visibleSiteNavigation} from './src/site-navigation'; export {categoryPages} from './src/category-pages';`,resolveDir:process.cwd(),loader:'ts'},bundle:true,write:false,platform:'node',format:'esm',define:{'import.meta.env':'{}','location.hostname':JSON.stringify('site.invalid'),'import.meta.glob':'emptyLocalGallery'},banner:{js:'const emptyLocalGallery = () => ({});'},loader:{'.png':'dataurl','.webp':'dataurl'}});
 const {siteSearchIndex,visibleSiteNavigation,categoryPages}=await import('data:text/javascript;base64,'+Buffer.from(bundled.outputFiles[0].text).toString('base64'));
 const indexed=new Set(siteSearchIndex.map(entry=>entry.href));
+assert.ok(!indexed.has('/bodies/parts') && indexed.has('/bodies/hands'));
 assert.equal(indexed.size,siteSearchIndex.length,'one canonical result per destination');
 const destinations=items=>items.flatMap(item=>[...(item.href?[item.href]:[]),...destinations(item.children||[])]);
 for(const href of destinations(visibleSiteNavigation))assert.ok(indexed.has(href),'published navigation indexed: '+href);

@@ -107,42 +107,39 @@ body.brand-loader-active { overflow: hidden; }
   position: absolute;
   z-index: 3;
   inset: 0;
-  opacity: 0;
-  filter: blur(8px) contrast(.82);
-  clip-path: circle(0% at 50% 43%);
-  transform: scale(1.045);
-  animation: brand-loader-form 1.65s .18s cubic-bezier(.16, 1, .3, 1) forwards;
+  pointer-events:none;
 }
 
 .brand-loader-star-orbit {
   position: absolute;
   z-index: 5;
-  left: 50.182%;
-  top: 32.316%;
-  width: 37.93%;
+  left: 50.43%;
+  top: 32.08%;
+  width: 55.22%;
   aspect-ratio: 1;
   pointer-events: none;
   will-change: transform;
-  transform: translate(-50%, -50%) rotate(210deg);
+  transform: translate(-50%, -50%) rotate(142deg);
   transform-origin: 50% 50%;
-  animation: brand-loader-star-orbit 1.92s .28s cubic-bezier(.4, 0, .2, 1) forwards;
+  animation: brand-loader-star-orbit 1.38s .04s ease-in-out infinite alternate;
 }
 
 .brand-loader-vector-star {
   position: absolute;
   left: 100%;
   top: 50%;
-  width: 15.5%;
+  width: 10.6%;
   opacity: 0;
   will-change: transform, opacity, filter;
-  transform: translate(-50%, -50%) rotate(-210deg);
+  transform: translate(-50%, -50%) rotate(-142deg);
   animation:
-    brand-loader-star-upright 1.92s .28s cubic-bezier(.4, 0, .2, 1) forwards,
-    brand-loader-star-appear .22s .28s ease-out forwards,
-    brand-loader-star-flare 1.92s .28s linear forwards;
+    brand-loader-star-upright 1.38s .04s ease-in-out infinite alternate,
+    brand-loader-star-appear .16s .04s ease-out forwards,
+    brand-loader-star-flare 1.38s .04s linear infinite alternate;
 }
 
 .brand-loader-star-mask {
+  translate: 0 0;
   position: absolute;
   z-index: 0;
   inset: 2% -2% 0;
@@ -153,6 +150,7 @@ body.brand-loader-active { overflow: hidden; }
 }
 
 .brand-loader-vector-star img {
+  translate: 4.5% 0;
   position: relative;
   z-index: 1;
   display: block;
@@ -227,11 +225,11 @@ body.brand-loader-active { overflow: hidden; }
 }
 
 @keyframes brand-loader-star-orbit {
-  to { transform: translate(-50%, -50%) rotate(318deg); }
+  to { transform: translate(-50%, -50%) rotate(400deg); }
 }
 
 @keyframes brand-loader-star-upright {
-  to { transform: translate(-50%, -50%) rotate(-318deg); }
+  to { transform: translate(-50%, -50%) rotate(-400deg); }
 }
 
 @keyframes brand-loader-star-appear {
@@ -284,3 +282,5 @@ body.brand-loader-active { overflow: hidden; }
 /* The loading artwork is visible as soon as its image is decoded; it cannot remain in a clipped initial state. */
 html body .brand-loader .brand-loader-art:not(.brand-loader-art-echo){display:block!important;visibility:visible!important;opacity:1!important;clip-path:none!important;mask-image:none!important;-webkit-mask-image:none!important;filter:none!important;transform:none!important;animation:none!important;max-width:none!important;max-height:none!important}
 html body .brand-loader .brand-loader-art-echo{display:none!important}
+
+@media(prefers-reduced-motion:reduce){.brand-loader-star-orbit,.brand-loader-vector-star{animation-iteration-count:1!important}}

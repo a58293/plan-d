@@ -1,4 +1,3 @@
-import HandCollection from './HandCollection';
 import {lazy, StrictMode, Suspense, useState, useEffect, useCallback} from 'react';
 import {createRoot} from 'react-dom/client';
 import {categoryPages} from './category-pages';
@@ -109,7 +108,7 @@ function SiteRoot() {
       <div inert={showLoader || showOpening}>
       <PageRevealContext.Provider value={!showLoader && !showOpening}>
         <SiteErrorBoundary><Suspense fallback={null}>
-          {pathname === '/bodies/hands' ? <HandCollection/> : pathname === '/preview/series' ? <SeriesArchivePreview/> : pathname === '/stories/openings' ? <OpeningArchive/> : /^\/stories\/(collectors|official)\/[^/]+$/.test(pathname) ? <PhotoDetail/> : ['/stories/collectors','/stories/official'].includes(pathname) ? <CollectorGallery/> : accessoryKind ? <AccessoryShowcase kind={accessoryKind}/> : categoryPages[pathname] ? <CategoryPage path={pathname}/> : pathname === '/bodies' || pathname === '/bodies/female' ? <BodyIndexPage female={pathname==='/bodies/female'}/> : pathname === '/bodies/female-70' ? <BodyCategoryPage /> : pathname === '/contact' ? <ContactPage /> : pathname === '/help' ? <HelpPage /> : pathname === '/purchase-notice' ? <PurchaseNotice /> : pathname === '/report' ? <ReportPage /> : pathname === '/verify' ? <VerifyPage />
+          {pathname === '/preview/series' ? <SeriesArchivePreview/> : pathname === '/stories/openings' ? <OpeningArchive/> : /^\/stories\/(collectors|official)\/[^/]+$/.test(pathname) ? <PhotoDetail/> : ['/stories/collectors','/stories/official'].includes(pathname) ? <CollectorGallery/> : accessoryKind ? <AccessoryShowcase kind={accessoryKind}/> : categoryPages[pathname] ? <CategoryPage path={pathname}/> : pathname === '/bodies' || pathname === '/bodies/female' ? <BodyIndexPage female={pathname==='/bodies/female'}/> : pathname === '/bodies/female-70' ? <BodyCategoryPage /> : pathname === '/contact' ? <ContactPage /> : pathname === '/help' ? <HelpPage /> : pathname === '/purchase-notice' ? <PurchaseNotice /> : pathname === '/report' ? <ReportPage /> : pathname === '/verify' ? <VerifyPage />
             : resolveSiteRoute(pathname).view !== 'not-found' ? <UnifiedBjdSite /> : <NotFoundPage />}
         </Suspense></SiteErrorBoundary>
       </PageRevealContext.Provider>

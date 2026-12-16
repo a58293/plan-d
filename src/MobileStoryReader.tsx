@@ -4,13 +4,14 @@ import storyText from './stories/jingxin.txt?raw';
 import {requiredImage} from './media-library';
 import './mobile-story-reader.css';
 
-const blocks = storyText.trim().split(/\r?\n\s*\r?\n/).map(block => block.trim()).filter(Boolean);
-const storyTitle = blocks[0];
-const chapters: {title:string; paragraphs:string[]}[] = [];
-for (const block of blocks.slice(1)) {
-  if (/^[一二三四]、/.test(block)) chapters.push({title:block,paragraphs:[]});
-  else chapters[chapters.length-1]?.paragraphs.push(block);
-}
+const storyTitle='泥沼生花，水月照心';
+const chapters=storyText.trim().replaceAll('\r\n','\n').split(/\n\n(?=第)/).map(chunk=>{
+ const [intro,...parts]=chunk.split('\n\n');
+ return {title:intro.replace('\n','　'),shots:parts.map(part=>{
+  const [cue,...body]=part.split('\n');
+  return {id:cue.slice(1,3),body};
+ })};
+});
 const images = [
   {src:requiredImage('jingxinConcept'), alt:'镜昕原画'},
   {src:'/story-experiences/assets/moon-scene.webp', alt:'镜昕与水月的故事画面'},
@@ -22,8 +23,12 @@ export default function MobileStoryReader() {
   const [imageState,setImageState] = useState<'loading'|'ready'|'error'>('loading');
   const [viewerOpen,setViewerOpen] = useState(false);
   const touchStart = useRef<number | null>(null);
-  const move = (step:number) => setPage(current => Math.max(0,Math.min(images.length-1,current+step)));
-  useEffect(()=>{setImageState('loading');},[page]);
+  const move = (step:number) => {
+    const next=Math.max(0,Math.min(images.length-1,page+step));
+    if(next===page)return;
+    setImageState('loading');
+    setPage(next);
+  };
   useEffect(()=>{
     if(!viewerOpen)return;
     const previous=document.body.style.overflow;
@@ -52,7 +57,9 @@ export default function MobileStoryReader() {
         <h3>{storyTitle}</h3>
         {chapters.map((chapter,index) => <section className="mobile-story-chapter" key={chapter.title} aria-labelledby={`mobile-story-chapter-${index}`}>
           <h4 id={`mobile-story-chapter-${index}`}>{chapter.title}</h4>
-          {chapter.paragraphs.map((paragraph,part) => <p key={part}>{paragraph}</p>)}
+          {chapter.shots.map(shot=><div key={shot.id} data-slot={shot.id}>
+            {shot.id==='09'?<img src={images[1].src} alt="静水无言" loading="lazy" style={{width:'100%',height:'auto'}}/>:shot.body.map((line,n)=><p key={n}>{line}</p>)}
+          </div>)}
         </section>)}
       </div>
     </details>
