@@ -105,21 +105,21 @@ html.site-ui body .flora-banner .flora-enter{animation:none!important;filter:non
 html.site-ui body .flora-banner .flora-enter:is(:hover,:focus-visible,:active){filter:none!important;color:#fff!important;text-shadow:0 0 7px currentColor,0 0 17px rgba(221,241,232,.55)!important;background:transparent!important;box-shadow:none!important}
 
 .flora-selection,#cards{isolation:isolate}
-.flora-selection:after,#cards:after{content:"";position:absolute;inset:0;background:#030f1b;opacity:.24;pointer-events:none;transition:opacity .9s}
+.flora-banner:has(.flora-selection):after{content:"";position:absolute;inset:0;z-index:4;background:#030f1b;opacity:.24;pointer-events:none;transition:opacity .9s}
 .flora-selection .flora-roster,.flora-selection .flora-back,#cards figure{z-index:1}
 .flora-god .exhibit{display:block;position:relative;width:min(56svh,540px,88vw);aspect-ratio:1.29;isolation:isolate}
 .exhibit:before,.exhibit:after{content:"";position:absolute;pointer-events:none;z-index:-1}
 .exhibit:before{inset:-55% -12% -8%;background:radial-gradient(ellipse closest-side,#c2dcd82b,transparent);transform:rotate(12deg);transform-origin:bottom;translate:-10%;transition:transform 1.2s,opacity 1.2s}
 .exhibit:after{inset:90% 8% -1%;background:radial-gradient(ellipse closest-side,#02091399,transparent);transition:opacity .7s}
-.exhibit .artwork{position:absolute;inset:0;mask-image:radial-gradient(ellipse 52% 70% at 50% 31%,black 58%,transparent 100%);mask-size:165% 165%;mask-position:50% 31%;overflow:hidden}
+.exhibit .artwork{position:absolute;inset:0;mask-image:radial-gradient(ellipse 52% 70% at 50% 31%,black 58%,transparent 100%),linear-gradient(black 84%,rgba(0,0,0,.86) 90%,transparent 99.8%);mask-composite:intersect;mask-size:165% 165%,100% 100%;mask-position:50% 31%;mask-repeat:no-repeat;overflow:hidden}
 html body .flora-god .exhibit img{position:absolute!important;inset:0 auto auto -15%!important;width:130%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;transform-origin:50% 4.28%;transform:scale(1)!important}
 html body .flora-god .flora-name{display:flex!important;align-items:center;flex-direction:column;gap:12px;font:400 clamp(17px,2.4svh,24px)/1.4 "Songti SC",SimSun,serif!important;letter-spacing:.38em;padding-left:.38em;color:#f6f1e5;opacity:1;transform:none;margin:2svh 0 0}
 .flora-name .mark{width:16px;height:21px;margin-left:-.38em;color:#e0cda1}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- .exhibit .artwork{transition:mask-size .86s ease}.flora-god:is(:hover,:focus-visible) .artwork{mask-size:100% 100%}
+ .exhibit .artwork{transition:mask-size .86s ease}.flora-god:is(:hover,:focus-visible) .artwork{mask-size:100% 100%,100% 100%}
  html body .flora-god .exhibit img{transition:transform .86s cubic-bezier(.38,.05,.27,1)}
  html body .flora-god:is(:hover,:focus-visible) .exhibit img{transform:scale(2.75)!important;transition:transform 1.18s cubic-bezier(.48,.015,.26,1) 65ms}
- :is(.flora-selection,#cards):has(.flora-god:is(:hover,:focus-visible)):after{opacity:.47}
+ .flora-banner:has(.flora-god:is(:hover,:focus-visible)):after{opacity:.47}
  .flora-god:is(:hover,:focus-visible) .exhibit:before{transform:rotate(10deg) scaleX(.78);opacity:.86}
  .flora-god:is(:hover,:focus-visible) .exhibit:after{opacity:0}
 }

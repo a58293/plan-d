@@ -1,8 +1,8 @@
 import {localCollectorPhotos} from './collector-local-preview';
 import {requiredImage} from './media-library';
-export type CollectorPhoto={id:string;src:string;fullSrc?:string;alt:string;width:number;height:number;product?:string;skinTone?:string;platform:string;author:string;profileUrl?:string;publishedAt?:string;postUrl?:string;series?:string;groupId?:string;description?:string;tags:string[];flowers:string[];authorized:boolean};
+export type CollectorPhoto={locked?:boolean;id:string;src:string;fullSrc?:string;alt:string;width:number;height:number;product?:string;skinTone?:string;platform:string;author:string;profileUrl?:string;publishedAt?:string;postUrl?:string;series?:string;groupId?:string;description?:string;tags:string[];flowers:string[];authorized:boolean};
 // Publish only images whose display permission and attribution have been confirmed.
-export const collectorGallery:CollectorPhoto[]=['localhost','127.0.0.1'].includes(location.hostname)?localCollectorPhotos:[];
+export const collectorGallery:CollectorPhoto[]=localCollectorPhotos;
 export const officialGallery:CollectorPhoto[]=[];
 export function photoPath(id:string,official=false){return '/stories/'+(official?'official':'collectors')+'/'+encodeURIComponent(id);}
 export function safePhotoLink(url?:string){try{return url&&new URL(url).protocol==='https:'?url:null;}catch{return null;}}
@@ -35,7 +35,7 @@ export function recommendedAlbums(current:CollectorPhoto,photos:CollectorPhoto[]
   if(skin&&current.product&&p.product&&current.product!==p.product)return 2;
   return 3;
  };
- return albumCovers(photos.filter(p=>p.authorized&&p.id!==current.id&&(!current.groupId||p.groupId!==current.groupId)))
+ return albumCovers(photos.filter(p=>p.authorized&&!p.locked&&p.id!==current.id&&(!current.groupId||p.groupId!==current.groupId)))
   .map((p,index)=>({p,index,rank:rank(p)})).filter(item=>item.rank<3)
   .sort((a,b)=>a.rank-b.rank||a.index-b.index).slice(0,limit).map(item=>item.p);
 }

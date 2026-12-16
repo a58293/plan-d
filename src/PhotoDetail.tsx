@@ -9,8 +9,8 @@ export default function PhotoDetail(){
  const [galleryView,setGalleryView]=useState<'group'|'recommend'>('group');
  const official=location.pathname.startsWith('/stories/official/'),base='/stories/'+(official?'official':'collectors');
  let id='';try{id=decodeURIComponent(location.pathname.slice(base.length+1));}catch{}
- const source=(official?officialGallery:collectorGallery).filter(p=>p.authorized),photo=source.find(p=>p.id===id);
- const all=[...collectorGallery.map(p=>({p,official:false})),...officialGallery.map(p=>({p,official:true}))].filter(x=>x.p.authorized);
+ const source=(official?officialGallery:collectorGallery).filter(p=>p.authorized&&!p.locked),photo=source.find(p=>p.id===id);
+ const all=[...collectorGallery.map(p=>({p,official:false})),...officialGallery.map(p=>({p,official:true}))].filter(x=>x.p.authorized&&!x.p.locked);
  const group=photo?.groupId?source.filter(p=>p.id!==id&&p.groupId===photo.groupId):[];
  const recommendations=photo?recommendedAlbums(photo,source):[];
  const related=photo?all.filter(x=>x.p!==photo&&x.p.series&&x.p.series!==photo.series).slice(0,8):[];

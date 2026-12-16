@@ -1,3 +1,4 @@
+import {collectorRelease} from './scripts/collector-release';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import {fileURLToPath} from 'node:url';
@@ -14,7 +15,7 @@ const securityHeaders = {
 export default defineConfig(async () => {
   return {
     publicDir: false as const,
-    plugins: [react(), tailwindcss(), await mediaAssetsPlugin(fileURLToPath(new URL('.', import.meta.url)))],
+    plugins: [collectorRelease(),react(), tailwindcss(), await mediaAssetsPlugin(fileURLToPath(new URL('.', import.meta.url)))],
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('.', import.meta.url)),
@@ -29,7 +30,7 @@ export default defineConfig(async () => {
       strictPort: true,
       headers: securityHeaders,
       fs: {
-        deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/素材管理/**', '**/素材库/**', '**/public/images/**', '**/docs/**', '**/artifacts/**', '**/scripts/**'],
+        deny: ['**/collector-photos.json','.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/素材管理/**', '**/素材库/**', '**/public/images/**', '**/docs/**', '**/artifacts/**', '**/scripts/**'],
       },
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modifyâfile watching is disabled to prevent flickering during agent edits.

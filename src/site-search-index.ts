@@ -42,7 +42,7 @@ const categoryEntries:SearchEntry[]=Object.entries(categoryPages)
  .filter(([href,page])=>!href.startsWith('/accessories/hair-eyes')&&!href.startsWith('/accessories/props')&&page.items.some(item=>item.href))
  .map(([href,page])=>({href,title:page.title,subtitle:page.description,category:'分类',keywords:page.title+' '+page.items.filter(item=>item.href).map(item=>item.title).join(' ')}));
 const photoEntries:SearchEntry[]=[...collectorGallery.map(photo=>({photo,official:false})),...officialGallery.map(photo=>({photo,official:true}))]
- .filter(({photo})=>photo.authorized)
+ .filter(({photo})=>photo.authorized&&!photo.locked)
  .map(({photo,official})=>({title:photo.alt,href:photoPath(photo.id,official),category:official?'官方影像':'藏家影像',subtitle:[photo.author,photo.series,photo.platform].filter(Boolean).join(' · '),keywords:[photo.description,...photo.tags].filter(Boolean).join(' ')}));
 const merged=new Map<string,SearchEntry>();
 for(const entry of [...curated,...characterEntries,...navigationEntries(visibleSiteNavigation),...categoryEntries,...photoEntries]){

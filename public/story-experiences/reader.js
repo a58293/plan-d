@@ -29,7 +29,7 @@ function measureSlots(){
  copy.style.setProperty('--slot-height',book.clientHeight+'px')
 }
 const book=document.querySelector('#book'),copy=document.querySelector('#copy'),plate=document.querySelector('#plate'),reader=document.querySelector('#reader'),bar=document.querySelector('#bar i');
-let ch=0,to=0,begin=-1,scroll=0,goal=0,limit=0,edgeTime=0,lastWheel=-1000,locked=0;
+let ch=0,to=0,begin=-1,scroll=0,goal=0,limit=0,pending=0,settledAt=0,locked=0;
 function loadChapter(i,back=false){
  ch=i;
  document.querySelector('#num').textContent=chapters[i].name;
@@ -40,7 +40,7 @@ function loadChapter(i,back=false){
   for(const line of shot.body){const el=document.createElement('p');el.textContent=line;if(line.startsWith('L U')||line==='绘 屿 造 物')el.className='sign';block.append(el)}
   return block
  }));
- limit=Math.max(0,copy.offsetHeight-book.clientHeight);goal=scroll=back?limit:0;edgeTime=performance.now();
+ limit=Math.max(0,copy.offsetHeight-book.clientHeight);goal=scroll=back?limit:0;pending=settledAt=0;
  renderText()
 }
 function renderText(){
@@ -53,32 +53,32 @@ function renderText(){
  bar.parentNode.setAttribute('aria-valuenow',Math.round(limit?scroll/limit*100:100))
 }
 new ResizeObserver(()=>{measureSlots();const fraction=limit?goal/limit:0;limit=Math.max(0,copy.offsetHeight-book.clientHeight);goal=scroll=fraction*limit;renderText()}).observe(book);
-function advance(amount,fresh,button=false){
+function advance(amount){
  const now=performance.now();
- if(begin>=0||now<locked||opening<.8)return;
+ if(!amount||begin>=0||now<locked||opening<.8)return;
  const dir=Math.sign(amount);
- const atEdge=dir>0?scroll>=limit-.5:scroll<=.5;
- if(!atEdge){
-   goal=Math.max(0,Math.min(limit,goal+amount));
-   edgeTime=now;return
+ if(pending===dir)return;
+ pending=settledAt=0;
+ goal=Math.max(0,Math.min(limit,goal+amount));
+ const edge=dir>0?limit:0;
+ if(Math.abs(goal-edge)<1&&chapters[ch+dir]){
+   goal=edge;
+   pending=dir;
  }
- if(!fresh||(!button&&now-edgeTime<420))return;
- if(ch+dir<0||ch+dir>3){if(button&&dir>0)replay();return}
- from=ch;to=ch+dir;begin=now;off();taps.length=0
 }
 function replay(){
  startTime=performance.now();begin=-1;opening=0;to=from=0;loadChapter(0);off();taps.length=0
 }
 window.addEventListener('wheel',e=>{
  if(e.ctrlKey||Math.abs(e.deltaY)<.5)return;
- const now=performance.now(),fresh=now-lastWheel>190;lastWheel=now;
+
  const unit=e.deltaMode===1?18:e.deltaMode===2?book.clientHeight:1;
- advance(Math.sign(e.deltaY)*Math.min(book.clientHeight*.68,Math.abs(e.deltaY)*unit*.8),fresh)
+ advance(Math.sign(e.deltaY)*Math.min(book.clientHeight*.68,Math.abs(e.deltaY)*unit*.8))
 },{passive:true});
 window.onkeydown=e=>{
  if(e.key.toLowerCase()==='r'||e.key==='Home')replay();
  if(['ArrowDown','ArrowUp','PageDown','PageUp'].includes(e.key)){
- e.preventDefault();advance((e.key.endsWith('Down')?1:-1)*book.clientHeight*(e.key.startsWith('Page')?.68:.24),!e.repeat)}
+ e.preventDefault();advance((e.key.endsWith('Down')?1:-1)*book.clientHeight*(e.key.startsWith('Page')?.68:.24))}
 };
 loadChapter(0);
 function camera(now){
@@ -86,7 +86,7 @@ function camera(now){
  const u=begin<0?0:smooth((now-begin)/(still.matches?1:2360));
  if(begin>=0&&u>=.5&&ch!==to)loadChapter(to,to<from);
  const index=begin<0?ch:mix(from,to,u);
- if(begin>=0&&u===1){begin=-1;locked=now+240;edgeTime=now}
+ if(begin>=0&&u===1){begin=-1;locked=now+180}
  travel=clamp(index-1);destination=ch!==0||begin>=0?1:0;
  zoom=still.matches?1:1+travel*.48+travel*travel*2.6;
  const first=index<1,phase=first?index:3-index;
@@ -105,8 +105,15 @@ function camera(now){
  document.querySelector('#shade').style.opacity=quiet?0:.12+.88*fade;
  if(Math.abs(scroll-goal)>.4){
  scroll=still.matches?goal:mix(scroll,goal,.38);
- if(Math.abs(scroll-goal)<.5){scroll=goal;edgeTime=now}
+ if(Math.abs(scroll-goal)<.5){scroll=goal}
  renderText()
+ }
+ if(pending&&Math.abs(scroll-goal)<=.4){
+   if(!settledAt)settledAt=now;
+   if(now-settledAt>=230){
+     from=ch;to=ch+pending;begin=now;pending=settledAt=0;
+     off();taps.length=0
+   }
  }
 }
 const lag={x:-800,y:-800,z:0};const taps=[],cooldown=1000;
